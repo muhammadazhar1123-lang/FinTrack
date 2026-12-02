@@ -99,46 +99,54 @@
         </p>
     </div>
 
-    {{-- Filter Bulan dan Tahun --}}
-    <div class="card content-card shadow-sm mb-4">
-        <div class="card-body">
-            <form method="GET"
-                  action="{{ route('reports.index') }}"
-                  class="row g-3 align-items-end">
+   
+{{-- Filter Bulan dan Tahun --}}
+<div class="card content-card shadow-sm mb-4">
+    <div class="card-body">
+        <form method="GET"
+              action="{{ route('reports.index') }}"
+              class="row g-3 align-items-end">
 
-                <div class="col-md-5">
-                    <label class="form-label">Pilih Bulan</label>
-                    <select name="month" class="form-select">
-                        @foreach ($monthNames as $index => $monthName)
-                            <option value="{{ $index + 1 }}"
-                                {{ $month == $index + 1 ? 'selected' : '' }}>
-                                {{ $monthName }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
+            <div class="col-md-5">
+                <label class="form-label">Pilih Bulan</label>
+                <select name="month" class="form-select">
+                    @foreach ($monthNames as $index => $monthName)
+                        <option value="{{ $index + 1 }}"
+                            {{ $month == $index + 1 ? 'selected' : '' }}>
+                            {{ $monthName }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
 
-                <div class="col-md-5">
-                    <label class="form-label">Pilih Tahun</label>
-                    <select name="year" class="form-select">
-                        @for ($y = now()->year; $y >= 2020; $y--)
-                            <option value="{{ $y }}"
-                                {{ $year == $y ? 'selected' : '' }}>
-                                {{ $y }}
-                            </option>
-                        @endfor
-                    </select>
-                </div>
+            <div class="col-md-5">
+                <label class="form-label">Pilih Tahun</label>
+                <select name="year" class="form-select">
+                    @for ($y = now()->year; $y >= 2020; $y--)
+                        <option value="{{ $y }}"
+                            {{ $year == $y ? 'selected' : '' }}>
+                            {{ $y }}
+                        </option>
+                    @endfor
+                </select>
+            </div>
 
-                <div class="col-md-2">
-                    <button type="submit" class="btn btn-primary w-100">
-                        Tampilkan
-                    </button>
-                </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">
+                    Tampilkan
+                </button>
+            </div>
+        </form>
 
-            </form>
+        <div class="mt-3">
+            <a href="{{ route('reports.pdf', ['month' => $month, 'year' => $year]) }}"
+               class="btn btn-danger">
+                Download PDF
+            </a>
         </div>
     </div>
+</div>
+
 
     {{-- Ringkasan Keuangan --}}
     <div class="row g-3 mb-4">

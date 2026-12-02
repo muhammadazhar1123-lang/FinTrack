@@ -10,6 +10,7 @@ use App\Http\Controllers\UserManagementController;
 use App\Http\Controllers\GlobalCategoryController;
 use App\Http\Controllers\AdminTransactionController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\ReportPdfController;
 
 // Halaman utama
 Route::get('/', function () {
@@ -45,6 +46,9 @@ Route::middleware('auth')->group(function () {
     // Laporan Keuangan User
       Route::get('/reports', [ReportController::class, 'index'])
         ->name('reports.index');
+        // Download Laporan PDF
+      Route::get('/reports/pdf', [ReportPdfController::class, 'download'])
+       ->name('reports.pdf');
     // Route khusus Admin
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
         // Pengelolaan Kategori Global
