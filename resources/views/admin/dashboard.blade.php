@@ -69,10 +69,17 @@
             <a href="{{ route('admin.dashboard') }}" class="active">
                 Dashboard
             </a>
+<a href="{{ route('admin.users.index') }}">
+    Pengguna
+</a>
 
-            <a href="#">Pengguna</a>
-            <a href="#">Kategori</a>
-            <a href="#">Transaksi</a>
+<a href="{{ route('admin.categories.index') }}">
+    Kategori
+</a>
+
+<a href="{{ route('admin.transactions.index') }}">
+    Transaksi
+</a>
 
             <hr class="border-light">
 

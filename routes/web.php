@@ -8,6 +8,8 @@ use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\UserManagementController;
 use App\Http\Controllers\GlobalCategoryController;
+use App\Http\Controllers\AdminTransactionController;
+use App\Http\Controllers\ReportController;
 
 // Halaman utama
 Route::get('/', function () {
@@ -40,7 +42,9 @@ Route::middleware('auth')->group(function () {
     // Dashboard User
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');
-
+    // Laporan Keuangan User
+      Route::get('/reports', [ReportController::class, 'index'])
+        ->name('reports.index');
     // Route khusus Admin
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
         // Pengelolaan Kategori Global
@@ -52,6 +56,10 @@ Route::middleware('auth')->group(function () {
 
      Route::delete('/categories/{category}', [GlobalCategoryController::class, 'destroy'])
     ->name('categories.destroy');
+
+    // Daftar Semua Transaksi
+    Route::get('/transactions', [AdminTransactionController::class, 'index'])
+    ->name('transactions.index');
 
         // Dashboard Admin
         Route::get('/dashboard', [AdminController::class, 'index'])

@@ -49,23 +49,35 @@
 <div class="container-fluid">
     <div class="row">
 
-        <aside class="col-md-2 sidebar">
-            <h4 class="fw-bold text-white mb-4">FinTrack</h4>
-            <p class="small text-white-50">ADMIN PANEL</p>
+       <aside class="col-md-2 sidebar">
+    <h4 class="fw-bold text-white mb-4">FinTrack</h4>
+    <p class="small text-white-50">ADMIN PANEL</p>
 
-            <a href="{{ route('admin.dashboard') }}">Dashboard</a>
-            <a href="{{ route('admin.users.index') }}">Pengguna</a>
-            <a href="{{ route('admin.categories.index') }}" class="active">Kategori</a>
+    <a href="{{ route('admin.dashboard') }}">
+        Dashboard
+    </a>
 
-            <hr class="border-light">
+    <a href="{{ route('admin.users.index') }}">
+        Pengguna
+    </a>
 
-            <form action="{{ route('logout') }}" method="POST">
-                @csrf
-                <button class="btn btn-outline-light w-100" type="submit">
-                    Logout
-                </button>
-            </form>
-        </aside>
+    <a href="{{ route('admin.categories.index') }}" class="active">
+        Kategori
+    </a>
+
+    <a href="{{ route('admin.transactions.index') }}">
+        Transaksi
+    </a>
+
+    <hr class="border-light">
+
+    <form action="{{ route('logout') }}" method="POST">
+        @csrf
+        <button class="btn btn-outline-light w-100" type="submit">
+            Logout
+        </button>
+    </form>
+</aside>
 
         <main class="col-md-10 main-content">
 

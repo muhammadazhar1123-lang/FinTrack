@@ -63,12 +63,11 @@
         <aside class="col-md-2 sidebar">
             <h3 class="fw-bold mb-4">FinTrack</h3>
 
-            <a href="{{ route('dashboard') }}" class="active">Dashboard</a>
-            <a href="#">Transaksi</a>
-            <a href="#">Kategori</a>
-            <a href="#">Laporan</a>
-
-            <hr class="border-light">
+             <a href="{{ route('dashboard') }}" class="active">Dashboard</a>
+             <a href="{{ route('transactions.index') }}">Transaksi</a>
+             <a href="{{ route('categories.index') }}">Kategori</a>
+             <a href="{{ route('reports.index') }}">Laporan</a>
+             <hr class="border-light">
 
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
