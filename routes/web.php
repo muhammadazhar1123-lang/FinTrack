@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -7,13 +6,15 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\UserManagementController;
+use App\Http\Controllers\GlobalCategoryController;
 
 // Halaman utama
 Route::get('/', function () {
     return redirect()->route('login');
 });
 
-// Routing untuk pengunjung yang belum login
+// Pengunjung yang belum login
 Route::middleware('guest')->group(function () {
 
     Route::get('/login', [AuthController::class, 'showLogin'])
@@ -29,7 +30,7 @@ Route::middleware('guest')->group(function () {
         ->name('register.process');
 });
 
-// Routing untuk pengguna yang sudah login
+// Pengguna yang sudah login
 Route::middleware('auth')->group(function () {
 
     // Logout
@@ -40,15 +41,35 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');
 
-    // Dashboard Admin
-    Route::get('/admin/dashboard', [AdminController::class, 'index'])
-        ->name('admin.dashboard');
+    // Route khusus Admin
+    Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
+        // Pengelolaan Kategori Global
+    Route::get('/categories', [GlobalCategoryController::class, 'index'])
+    ->name('categories.index');
 
-    // Transaksi
+    Route::post('/categories', [GlobalCategoryController::class, 'store'])
+    ->name('categories.store');
+
+     Route::delete('/categories/{category}', [GlobalCategoryController::class, 'destroy'])
+    ->name('categories.destroy');
+
+        // Dashboard Admin
+        Route::get('/dashboard', [AdminController::class, 'index'])
+            ->name('dashboard');
+
+        // Pengelolaan Pengguna
+        Route::get('/users', [UserManagementController::class, 'index'])
+            ->name('users.index');
+
+        Route::delete('/users/{user}', [UserManagementController::class, 'destroy'])
+            ->name('users.destroy');
+    });
+
+    // Transaksi User
     Route::resource('transactions', TransactionController::class)
         ->except(['show']);
 
-    // Kategori
+    // Kategori User
     Route::resource('categories', CategoryController::class)
         ->only(['index', 'store', 'destroy']);
 });
