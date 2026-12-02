@@ -56,9 +56,8 @@
 
             <a href="{{ route('dashboard') }}">Dashboard</a>
             <a href="{{ route('transactions.index') }}" class="active">Transaksi</a>
-            <a href="#">Kategori</a>
-            <a href="#">Laporan</a>
-
+            <a href="{{ route('categories.index') }}">Kategori</a>
+            <a href="{{ route('reports.index') }}">Laporan</a>
             <hr class="border-light">
 
             <form action="{{ route('logout') }}" method="POST">
